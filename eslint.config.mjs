@@ -1,17 +1,36 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier";
+import eslintPluginPrettier from "eslint-plugin-prettier";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
+  
+  // Base Configuration for project rules and Prettier plugin
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"], 
+    
+    plugins: {
+      prettier: eslintPluginPrettier,
+    },
+    
+    rules: {
+      "prettier/prettier": "error", 
+    },
+  },
+  
+  // Prettier config MUST be the LAST configuration item
+  prettier, 
+
+  // Global file exclusions (the correct modern way)
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "node_modules/**",
   ]),
 ]);
 

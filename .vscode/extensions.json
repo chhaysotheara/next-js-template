@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    // Essential for your ESLint/Prettier setup
+    "dbaeumer.vscode-eslint",
+    // Essential for your Tailwind setup (fixes CSS warnings)
+    "bradlc.vscode-tailwindcss",
+    // Recommended for Jest testing integration
+    "orta.vscode-jest"
+  ]
+}

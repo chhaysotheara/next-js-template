@@ -1,0 +1,24 @@
+# Development Dockerfile
+# Use this for local development with hot reload
+
+FROM node:20-alpine
+
+# Install libc6-compat for compatibility
+RUN apk add --no-cache libc6-compat
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Start development server
+CMD ["npm", "run", "dev"]
